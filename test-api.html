@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>API测试</title>
+</head>
+<body>
+    <h1>API测试</h1>
+    <div id="result"></div>
+
+    <script>
+        const PROXY_API = 'http://localhost:3001';
+
+        // 测试获取历史净值
+        async function testHistoryNav() {
+            const apiUrl = `${PROXY_API}/api/fund/history?code=000001&start=20250101&end=20260120`;
+
+            console.log('测试API:', apiUrl);
+
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                console.log('API响应:', data);
+
+                document.getElementById('result').innerHTML = `
+                    <h2>测试结果</h2>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                console.error('API错误:', error);
+                document.getElementById('result').innerHTML = `
+                    <h2>错误</h2>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+
+        // 页面加载后自动测试
+        testHistoryNav();
+    </script>
+</body>
+</html>
